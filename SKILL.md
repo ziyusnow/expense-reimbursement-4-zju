@@ -24,26 +24,27 @@ description: Organize travel reimbursement materials and generate reimbursement 
    - Extract PDF text and ZIP-contained PDF/XML metadata before asking classification questions.
    - If a ZIP contains PDF and XML for the same invoice, prefer the PDF for page rendering and XML for structured amount/date checks.
 2. Classify expenses.
-   - Traffic/travel: flights, high-speed rail, train, long-distance transit.
-   - Local transport/ride-hailing: ride-hailing invoices, ride itineraries, taxis, metro, bus, tolls/highway fees unless the user says otherwise.
+   - Travel: high-speed rail, flights, train, long-distance transit.
+   - Local transport: ride-hailing invoices, ride itineraries, taxis, metro, bus, tolls/highway fees unless the user says otherwise.
+   - Meal allowance: calculate only from trip dates or user-specified days/rate, for example `100*3=300`; do not use meal or catering invoice amounts as meal allowance.
    - Lodging: hotel/accommodation invoices.
-   - Meal allowance: calculate from trip dates or user-specified days/rate; no receipt image is required unless provided.
-   - Other: non-typical travel reimbursement items that should be retained but not silently mixed into travel categories, such as office supplies, equipment, or consumables.
+   - Other: meal/catering invoices, fixed-amount meal receipts, substitute receipts, office supplies, equipment, consumables, and any reimbursement items outside the four categories above.
    - If a ride-hailing platform has both invoice and itinerary, include both and keep them adjacent.
    - Put confirmed paper/offline items into their expense category when the user confirms they should be counted; keep a pending-scan note instead of inserting a receipt image.
    - Keep a `pending-paper-or-extra-materials` note only for paper/offline items whose category, amount, or inclusion status is not yet confirmed.
 3. Confirm or infer totals.
    - Prefer exact decimal arithmetic.
    - Show formulas in the same compact style as the template when appropriate, for example `166.56+121.03+3+4=294.59`.
-   - Ask only for policy choices that cannot be inferred, such as whether metro belongs to travel or local transport, or whether paper receipts should be included before scanning.
-   - List included paper/offline items separately in the summary and final answer, for example taxi paper receipts in `local-transport` or fixed-amount meal invoices in `meal`.
+   - Ask only for policy choices that cannot be inferred, such as whether metro belongs to travel or local transport, whether paper receipts should be included before scanning, or whether substitute receipts count toward `other`.
+   - List included paper/offline items separately in the summary and final answer, for example taxi paper receipts in `local-transport` or fixed-amount meal invoices in `other`.
+   - State when meal/catering invoices are substitute/supporting receipts and exclude their amounts from the reimbursement total unless the user explicitly says to count them under `other`.
 4. Prepare evidence images.
    - Render original PDF pages or ZIP-contained PDFs to PNG.
    - Only allow proportional scaling, blank-margin cropping, and page concatenation that does not alter receipt content.
    - Preserve a manifest mapping each image to its original source path, archive entry, and page number.
 5. Build the DOCX.
    - Preserve the provided template/target document geometry and simple paragraph style unless the user asks for redesign.
-   - Insert summary lines first, then receipt images in category order.
+   - Insert summary lines first, then receipt images in category order: `travel`, `local-transport`, `lodging`, `meal-allowance`, included `other`, then substitute or non-included supporting receipts at the end.
    - Keep ride-hailing invoice and itinerary pairs together.
 6. Verify before delivery.
    - Read the DOCX back and confirm summary text, image count, and order.
@@ -71,7 +72,7 @@ Use ASCII category tokens in filenames for cross-platform safety:
 - `travel`
 - `local-transport`
 - `lodging`
-- `meal`
+- `meal-allowance`
 - `other`
 - `template`
 - `target-docx`
@@ -83,4 +84,4 @@ When preserving Chinese names is more useful to the user, keep the original base
 
 - Every inserted receipt image must trace to an original attachment.
 - Every ride-hailing invoice must have its itinerary included when available.
-- The final answer must mention any skipped visual QA, ambiguous classification, missing counterpart evidence, included-but-unscanned paper/offline materials, pending paper/extra materials, or files intentionally left unrenamed.
+- The final answer must mention any skipped visual QA, ambiguous classification, missing counterpart evidence, included-but-unscanned paper/offline materials, pending paper/extra materials, substitute receipt amounts excluded from totals, included other expenses, or files intentionally left unrenamed.

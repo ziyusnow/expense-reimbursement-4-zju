@@ -198,8 +198,10 @@ def classify(path: Path, text: str, entries: list[str]) -> tuple[str, str, str, 
         return "travel", "flight", "pdf", notes
     if "铁路" in hay or "高铁" in hay or "电子客票" in hay or "12306" in hay:
         return "travel", "rail", "pdf", notes
+    if "定额餐饮" in hay or "定额发票" in hay:
+        return "other", "fixed-amount-meal-receipt", "pdf", notes
     if "餐饮" in hay or "餐饮服务" in hay:
-        return "meal", "meal-receipt", "pdf", notes
+        return "other", "meal-substitute", "pdf", notes
     if "计算机外部设备" in hay or "办公用品" in hay or "耗材" in hay:
         return "other", "office-supplies", path.suffix.lower().lstrip(".") or "file", notes
     if "设备" in hay:
