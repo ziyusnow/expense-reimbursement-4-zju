@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.DS_Store
+Thumbs.db
+_receipt_pages/
+_reimbursement_preview/
+_报销凭证页面图_原文档渲染/
+_报销DOCX预览检查/

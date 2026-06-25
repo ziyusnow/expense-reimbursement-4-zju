@@ -1,0 +1,4 @@
+interface:
+  display_name: "Expense Reimbursement"
+  short_description: "Organize receipt files and build reimbursement DOCX"
+  default_prompt: "Use $expense-reimbursement to organize travel receipts and create a reimbursement DOCX."
